@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import {
   Users,
   ClipboardList,
+  GraduationCap,
   UserSearch,
   Table2,
   Check,
@@ -84,7 +85,18 @@ import {
   crearGrupoCComentario,
   eliminarGrupoCComentario,
 } from "./api";
-import { generarPDFAvance, generarPDFMatriz, generarPDFHorario } from "./pdf";
+import {
+  generarPDFAvance,
+  generarPDFMatriz,
+  generarPDFHorario,
+  generarPDFBoleta,
+  generarPDFBoletas,
+  DOCENTES_BOLETA,
+  DIRECTORA,
+  ESCUELA,
+  LEYENDA,
+  CICLO_ESCOLAR,
+} from "./pdf";
 import { generarExcelAvance, generarExcelMatriz } from "./excel";
 import {
   DIAS,
@@ -129,6 +141,7 @@ const VISTAS = [
   { id: "registro", nombre: "Registro semanal", icon: ClipboardList },
   { id: "avance", nombre: "Avance individual", icon: UserSearch },
   { id: "matriz", nombre: "Matriz general", icon: Table2 },
+  { id: "boletas", nombre: "Boletas", icon: GraduationCap },
   { id: "grupo-c", nombre: "Grupo C", icon: BookOpen },
   { id: "auditoria", nombre: "Auditoria", icon: ScrollText },
   { id: "usuarios", nombre: "Usuarios", icon: UserCog },
@@ -137,8 +150,8 @@ const VISTAS = [
 
 // Vistas visibles por rol (la autenticacion de verdad es en el backend)
 const VISTAS_POR_ROL = {
-  admin: ["credenciales", "registro", "avance", "matriz", "grupo-c", "auditoria", "usuarios", "horario"],
-  direccion: ["avance", "matriz", "horario"],
+  admin: ["credenciales", "registro", "avance", "matriz", "boletas", "grupo-c", "auditoria", "usuarios", "horario"],
+  direccion: ["avance", "matriz", "boletas", "horario"],
   padre: ["avance", "matriz", "horario"],
   profesor_c: ["grupo-c"],
   alumno_c: ["grupo-c"],
@@ -2454,6 +2467,264 @@ function ReporteSync({ reporte, onCerrar }) {
             ))}
           </ul>
         </details>
+      )}
+    </div>
+  );
+}
+
+function fechaEmisionBoleta() {
+  return new Date().toLocaleDateString("es-MX", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/*  Boleta de calificaciones                                           */
+/* ------------------------------------------------------------------ */
+
+function BoletaDoc({ alumnoNombre, filas, promedio, fecha, pagina = 1, totalPaginas = 1 }) {
+  return (
+    <div className="boleta-sheet">
+      <div className="boleta-cabecera">
+        <img src="/magnoliaslogo.jpeg" alt={ESCUELA} className="boleta-logo" />
+        <div className="boleta-marca">
+          <div className="boleta-escuela">{ESCUELA.toUpperCase()}</div>
+          <div className="boleta-lema">{LEYENDA}</div>
+        </div>
+        <div className="boleta-doc">
+          <div className="boleta-titulo">Boleta de calificaciones</div>
+          <div className="boleta-ciclo">Ciclo escolar {CICLO_ESCOLAR}</div>
+        </div>
+      </div>
+
+      <div className="boleta-filetes">
+        <span />
+        <span />
+      </div>
+
+      <div className="boleta-datos">
+        <div>
+          <div className="boleta-label">Alumno</div>
+          <div className="boleta-alumno">{alumnoNombre}</div>
+        </div>
+        <div className="boleta-fecha">
+          <div className="boleta-label">Emitida el</div>
+          <div className="boleta-fecha-valor">{fecha}</div>
+        </div>
+      </div>
+
+      <table className="boleta-tabla">
+        <thead>
+          <tr>
+            <th>Materia</th>
+            <th className="num">Calificación final</th>
+          </tr>
+        </thead>
+        <tbody>
+          {filas.length === 0 ? (
+            <tr>
+              <td colSpan={2} className="vacio">
+                Sin calificaciones registradas
+              </td>
+            </tr>
+          ) : (
+            filas.map((fila, idx) => (
+              <tr key={`${fila.materia}-${idx}`} className={idx % 2 === 1 ? "alt" : ""}>
+                <td>{fila.materia}</td>
+                <td
+                  className={
+                    "num nota" +
+                    (fila.calificacion != null && fila.calificacion < MIN_APROBATORIA ? " reprobada" : "")
+                  }
+                >
+                  {fila.calificacion != null ? fila.calificacion.toFixed(1) : "—"}
+                </td>
+              </tr>
+            ))
+          )}
+        </tbody>
+      </table>
+
+      <div className="boleta-cierre">
+        <div className="boleta-escala">
+          Escala 0 – 100
+          <br />
+          Mínima aprobatoria: {MIN_APROBATORIA}
+          {filas.some((f) => f.calificacion == null) && (
+            <>
+              <br />— sin calificación registrada
+            </>
+          )}
+        </div>
+        <div className="boleta-promedio">
+          <div className="boleta-label">Promedio general</div>
+          <div className="valor">{promedio != null ? promedio.toFixed(1) : "—"}</div>
+        </div>
+      </div>
+
+      <div className="boleta-espacio" />
+
+      <div className="boleta-docentes">
+        <div className="boleta-label">Planta docente</div>
+        <div className="lista">
+          {DOCENTES_BOLETA.map((nombre) => (
+            <div key={nombre} className="nombre">
+              {nombre}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="boleta-espacio" />
+
+      <div className="boleta-firmas">
+        <div className="boleta-firma">
+          <div className="linea" />
+          <div className="rol">Docente</div>
+        </div>
+        <div className="boleta-firma">
+          <div className="linea" />
+          <div className="quien">{DIRECTORA}</div>
+          <div className="rol">Dirección</div>
+        </div>
+      </div>
+
+      <div className="boleta-pie">
+        <span>
+          {ESCUELA} · Ciclo escolar {CICLO_ESCOLAR}
+        </span>
+        <span>
+          Página {pagina} de {totalPaginas}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function VistaBoletas({ alumnos, materias, inscripciones, notasMateria }) {
+  const [alumnoId, setAlumnoId] = useState("");
+  const fecha = fechaEmisionBoleta();
+
+  const construir = useCallback(
+    (alumno) => {
+      const filas = inscripciones
+        .filter((i) => i.id_alumno === alumno.id_alumno)
+        .map((i) => {
+          const materia = materias.find((m) => m.id_materia === i.id_materia);
+          const nota = notasMateria?.find(
+            (n) => n.id_alumno === i.id_alumno && n.id_materia === i.id_materia
+          );
+          const valor =
+            nota?.calificacion_global != null ? Number(nota.calificacion_global) : null;
+          return {
+            materia: materia?.nombre ?? "Materia",
+            calificacion: Number.isFinite(valor) ? valor : null,
+          };
+        })
+        .sort((a, b) => a.materia.localeCompare(b.materia, "es"));
+
+      const conNota = filas.filter((f) => f.calificacion != null).map((f) => f.calificacion);
+      const promedio = conNota.length
+        ? conNota.reduce((suma, v) => suma + v, 0) / conNota.length
+        : null;
+
+      return { filas, promedio };
+    },
+    [inscripciones, materias, notasMateria]
+  );
+
+  const alumnoSel = alumnos.find((a) => a.id_alumno === Number(alumnoId)) ?? null;
+  const boletaSel = useMemo(() => (alumnoSel ? construir(alumnoSel) : null), [alumnoSel, construir]);
+
+  const boletasTodas = useMemo(
+    () =>
+      alumnos
+        .map((a) => ({ alumnoNombre: a.nombre, ...construir(a) }))
+        .filter((b) => b.filas.length > 0),
+    [alumnos, construir]
+  );
+
+  const descargarUno = () => {
+    if (!alumnoSel || !boletaSel || boletaSel.filas.length === 0) return;
+    generarPDFBoleta({
+      alumnoNombre: alumnoSel.nombre,
+      filas: boletaSel.filas,
+      promedio: boletaSel.promedio,
+      fecha,
+    });
+  };
+
+  const descargarTodas = () => {
+    if (boletasTodas.length === 0) return;
+    generarPDFBoletas({ boletas: boletasTodas, fecha });
+  };
+
+  const sinDatos = !alumnoSel || (boletaSel?.filas.length ?? 0) === 0;
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h2 className="text-lg font-semibold tracking-tight text-gray-900 dark:text-gray-100">
+          Boletas de calificaciones
+        </h2>
+        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+          Genera la boleta final de cada alumno con el formato de la institución.
+        </p>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-3">
+        <div className="relative w-full max-w-xs">
+          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+          <select
+            value={alumnoId}
+            onChange={(e) => setAlumnoId(e.target.value)}
+            className="w-full rounded-full border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-950 py-2.5 pl-10 pr-4 text-sm text-gray-900 dark:text-gray-100 focus:border-blue-500 focus:bg-white dark:focus:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-500/25"
+          >
+            <option value="">Buscar alumno</option>
+            {alumnos.map((a) => (
+              <option key={a.id_alumno} value={a.id_alumno}>
+                {a.nombre}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <button
+          type="button"
+          onClick={descargarUno}
+          disabled={sinDatos}
+          className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          <Download className="h-3.5 w-3.5" />
+          PDF del alumno
+        </button>
+
+        <button
+          type="button"
+          onClick={descargarTodas}
+          disabled={boletasTodas.length === 0}
+          className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          <Download className="h-3.5 w-3.5" />
+          Todas ({boletasTodas.length})
+        </button>
+      </div>
+
+      {!alumnoId ? (
+        <p className="rounded-2xl border border-dashed border-gray-200 dark:border-gray-700 px-4 py-10 text-center text-sm text-gray-400">
+          Selecciona un alumno para ver su boleta.
+        </p>
+      ) : (
+        <div className="boleta-canvas">
+          <BoletaDoc
+            alumnoNombre={alumnoSel?.nombre ?? ""}
+            filas={boletaSel?.filas ?? []}
+            promedio={boletaSel?.promedio ?? null}
+            fecha={fecha}
+          />
+        </div>
       )}
     </div>
   );
@@ -6025,6 +6296,13 @@ export default function App() {
               materias={materias}
               inscripciones={inscripciones}
               progreso={progreso}
+              notasMateria={notasMateria}
+            />
+          ) : vistaSegura === "boletas" ? (
+            <VistaBoletas
+              alumnos={alumnos}
+              materias={materias}
+              inscripciones={inscripciones}
               notasMateria={notasMateria}
             />
           ) : vistaSegura === "auditoria" ? (

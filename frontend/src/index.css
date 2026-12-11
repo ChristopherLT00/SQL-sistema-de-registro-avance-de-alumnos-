@@ -100,3 +100,334 @@ html.dark .texto-materia {
 .notify-exit {
   animation: notify-out 0.35s cubic-bezier(0.4, 0, 1, 1) forwards;
 }
+
+/* ------------------------------------------------------------------ */
+/*  Boleta de calificaciones: vista previa                             */
+/* ------------------------------------------------------------------ */
+
+.boleta-canvas {
+  --boleta-tinta: #22314a;
+  --boleta-navy: #2e3e56;
+  --boleta-carmesi: #a61c46;
+  --boleta-gris: #6b7789;
+  --boleta-filete: #d9dee6;
+  --boleta-alt: #f6f7f9;
+  background: #edf0f4;
+  border-radius: 24px;
+  padding: 28px;
+  overflow-x: auto;
+}
+
+html.dark .boleta-canvas {
+  background: #0b1220;
+}
+
+.boleta-sheet {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 760px;
+  min-height: 1000px;
+  margin: 0 auto;
+  background: #ffffff;
+  color: var(--boleta-tinta);
+  padding: 52px 56px 38px;
+  box-shadow: 0 30px 70px -34px rgba(18, 28, 46, 0.55);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.boleta-serif {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+}
+
+.boleta-cabecera {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.boleta-logo {
+  width: 92px;
+  height: 92px;
+  object-fit: contain;
+  margin: -12px 0 0 -10px;
+  flex: none;
+}
+
+.boleta-marca {
+  flex: 1;
+  padding-top: 7px;
+}
+
+.boleta-escuela {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-size: 21px;
+  letter-spacing: 3.2px;
+  line-height: 1.1;
+}
+
+.boleta-lema {
+  margin-top: 6px;
+  font-size: 11.5px;
+  font-style: italic;
+  letter-spacing: 0.3px;
+  color: var(--boleta-carmesi);
+}
+
+.boleta-doc {
+  text-align: right;
+  padding-top: 9px;
+}
+
+.boleta-titulo {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+.boleta-ciclo {
+  margin-top: 4px;
+  font-size: 10.5px;
+  letter-spacing: 0.7px;
+  color: var(--boleta-gris);
+}
+
+.boleta-filetes {
+  margin-top: 22px;
+}
+
+.boleta-filetes span {
+  display: block;
+  height: 2px;
+  background: var(--boleta-navy);
+}
+
+.boleta-filetes span:last-child {
+  height: 1px;
+  margin-top: 2px;
+  background: var(--boleta-carmesi);
+}
+
+.boleta-datos {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 26px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--boleta-filete);
+}
+
+.boleta-label {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
+  color: var(--boleta-gris);
+}
+
+.boleta-alumno {
+  margin-top: 5px;
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.boleta-fecha {
+  text-align: right;
+  flex: none;
+}
+
+.boleta-fecha-valor {
+  margin-top: 5px;
+  font-size: 13px;
+}
+
+.boleta-tabla {
+  width: 100%;
+  margin-top: 26px;
+  border-collapse: collapse;
+}
+
+.boleta-tabla thead th {
+  background: var(--boleta-navy);
+  color: #ffffff;
+  padding: 10px 14px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+.boleta-tabla th.num,
+.boleta-tabla td.num {
+  text-align: right;
+}
+
+.boleta-tabla tbody td {
+  padding: 10px 14px;
+  font-size: 13.5px;
+  border-bottom: 1px solid #e4e8ee;
+}
+
+.boleta-tabla tbody tr.alt td {
+  background: var(--boleta-alt);
+}
+
+.boleta-tabla td.nota {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.boleta-tabla td.reprobada {
+  color: var(--boleta-carmesi);
+}
+
+.boleta-tabla td.vacio {
+  padding: 26px 14px;
+  text-align: center;
+  font-style: italic;
+  color: var(--boleta-gris);
+}
+
+.boleta-cierre {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px;
+  margin-top: 26px;
+}
+
+.boleta-escala {
+  padding-top: 10px;
+  font-size: 10.5px;
+  line-height: 1.8;
+  color: var(--boleta-gris);
+}
+
+.boleta-promedio {
+  width: 250px;
+  flex: none;
+  padding: 14px 18px 16px;
+  text-align: center;
+  background: var(--boleta-alt);
+  border-top: 2px solid var(--boleta-carmesi);
+}
+
+.boleta-promedio .valor {
+  margin-top: 4px;
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.1;
+}
+
+.boleta-promedio .valor span {
+  margin-left: 4px;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--boleta-gris);
+}
+
+.boleta-espacio {
+  flex: 1 1 0;
+  min-height: 26px;
+}
+
+.boleta-docentes {
+  margin-top: 0;
+}
+
+.boleta-docentes .lista {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.boleta-docentes .nombre {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-size: 15px;
+}
+
+.boleta-firmas {
+  display: flex;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.boleta-firma {
+  flex: 1;
+  text-align: center;
+}
+
+.boleta-firma .linea {
+  height: 1px;
+  margin-bottom: 8px;
+  background: var(--boleta-tinta);
+}
+
+.boleta-firma .quien {
+  margin-bottom: 2px;
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-size: 13px;
+}
+
+.boleta-firma .rol {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: var(--boleta-gris);
+}
+
+.boleta-pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 28px;
+  padding-top: 10px;
+  border-top: 1px solid var(--boleta-filete);
+  font-size: 9.5px;
+  letter-spacing: 0.5px;
+  color: var(--boleta-gris);
+}
+
+@media (max-width: 640px) {
+  .boleta-canvas {
+    padding: 12px;
+  }
+
+  .boleta-sheet {
+    min-height: 0;
+    padding: 30px 24px 26px;
+  }
+
+  .boleta-cabecera {
+    flex-wrap: wrap;
+  }
+
+  .boleta-doc {
+    width: 100%;
+    padding-top: 0;
+    text-align: left;
+  }
+
+  .boleta-cierre {
+    flex-direction: column;
+  }
+
+  .boleta-promedio {
+    width: 100%;
+  }
+
+  .boleta-firmas {
+    gap: 24px;
+    margin-top: 40px;
+  }
+}
