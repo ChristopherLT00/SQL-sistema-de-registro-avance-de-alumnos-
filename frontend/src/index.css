@@ -133,11 +133,7 @@ html.dark .boleta-canvas {
   color: var(--boleta-tinta);
   padding: 52px 56px 38px;
   box-shadow: 0 30px 70px -34px rgba(18, 28, 46, 0.55);
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-}
-
-.boleta-serif {
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 .boleta-cabecera {
@@ -160,8 +156,8 @@ html.dark .boleta-canvas {
 }
 
 .boleta-escuela {
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-  font-weight: 700;
+  font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 600;
   font-size: 21px;
   letter-spacing: 3.2px;
   line-height: 1.1;
@@ -170,7 +166,7 @@ html.dark .boleta-canvas {
 .boleta-lema {
   margin-top: 6px;
   font-size: 11.5px;
-  font-style: italic;
+  font-weight: 400;
   letter-spacing: 0.3px;
   color: var(--boleta-carmesi);
 }
@@ -181,7 +177,8 @@ html.dark .boleta-canvas {
 }
 
 .boleta-titulo {
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 600;
   font-size: 17px;
   line-height: 1.2;
 }
@@ -229,7 +226,8 @@ html.dark .boleta-canvas {
 
 .boleta-alumno {
   margin-top: 5px;
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 600;
   font-size: 22px;
   line-height: 1.2;
 }
@@ -277,8 +275,8 @@ html.dark .boleta-canvas {
 }
 
 .boleta-tabla td.nota {
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-  font-weight: 700;
+  font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 600;
   font-size: 16px;
 }
 
@@ -319,18 +317,10 @@ html.dark .boleta-canvas {
 
 .boleta-promedio .valor {
   margin-top: 4px;
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-  font-weight: 700;
+  font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 600;
   font-size: 40px;
   line-height: 1.1;
-}
-
-.boleta-promedio .valor span {
-  margin-left: 4px;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-weight: 400;
-  font-size: 12px;
-  color: var(--boleta-gris);
 }
 
 .boleta-espacio {
@@ -350,7 +340,7 @@ html.dark .boleta-canvas {
 }
 
 .boleta-docentes .nombre {
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 15px;
 }
 
@@ -373,7 +363,8 @@ html.dark .boleta-canvas {
 
 .boleta-firma .quien {
   margin-bottom: 2px;
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 600;
   font-size: 13px;
 }
 

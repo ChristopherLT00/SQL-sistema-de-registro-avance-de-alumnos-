@@ -1,7 +1,7 @@
 import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
 import logoBase64 from "./logo-base64.js";
-import { PLAYFAIR_REGULAR, PLAYFAIR_BOLD } from "./fuente-base64.js";
+import { MONTSERRAT_REGULAR, MONTSERRAT_SEMIBOLD } from "./fuente-base64.js";
 
 export const ESCUELA = "Instituto Magnolias";
 export const LEYENDA = "Carácter y talento para construir tu futuro.";
@@ -57,10 +57,10 @@ function agregarLogo(doc) {
 }
 
 function registrarFuentes(doc) {
-  doc.addFileToVFS("Playfair-Regular.ttf", PLAYFAIR_REGULAR);
-  doc.addFont("Playfair-Regular.ttf", "Playfair", "normal");
-  doc.addFileToVFS("Playfair-Bold.ttf", PLAYFAIR_BOLD);
-  doc.addFont("Playfair-Bold.ttf", "Playfair", "bold");
+  doc.addFileToVFS("Montserrat-Regular.ttf", MONTSERRAT_REGULAR);
+  doc.addFont("Montserrat-Regular.ttf", "Montserrat", "normal");
+  doc.addFileToVFS("Montserrat-SemiBold.ttf", MONTSERRAT_SEMIBOLD);
+  doc.addFont("Montserrat-SemiBold.ttf", "Montserrat", "bold");
 }
 
 /* ------------------------------------------------------------------ */
@@ -256,25 +256,25 @@ function dibujarBoleta(doc, { alumnoNombre, filas, promedio, fecha, pagina = 1, 
 
   doc.addImage(logoBase64, "JPEG", margen - 4, 8, 28, 28);
 
-  doc.setFont("Playfair", "bold");
+  doc.setFont("Montserrat", "bold");
   doc.setFontSize(15.5);
   doc.setCharSpace(0.4);
   doc.setTextColor(...TINTA);
   doc.text(ESCUELA.toUpperCase(), margen + 28, 18);
 
-  doc.setFont("helvetica", "italic");
+  doc.setFont("Montserrat", "normal");
   doc.setCharSpace(0.2);
   doc.setFontSize(8.5);
   doc.setTextColor(...CARMESI);
   doc.text(LEYENDA, margen + 28, 24.5);
 
-  doc.setFont("Playfair", "normal");
+  doc.setFont("Montserrat", "bold");
   doc.setCharSpace(0.2);
   doc.setFontSize(11.5);
   doc.setTextColor(...TINTA);
   doc.text("Boleta de calificaciones", derecha, 17.5, { align: "right" });
 
-  doc.setFont("helvetica", "normal");
+  doc.setFont("Montserrat", "normal");
   doc.setCharSpace(0.5);
   doc.setFontSize(8);
   doc.setTextColor(...GRIS);
@@ -288,7 +288,7 @@ function dibujarBoleta(doc, { alumnoNombre, filas, promedio, fecha, pagina = 1, 
   doc.setLineWidth(0.35);
   doc.line(margen, 37, derecha, 37);
 
-  doc.setFont("helvetica", "bold");
+  doc.setFont("Montserrat", "bold");
   doc.setCharSpace(1.3);
   doc.setFontSize(6.8);
   doc.setTextColor(...GRIS);
@@ -296,12 +296,12 @@ function dibujarBoleta(doc, { alumnoNombre, filas, promedio, fecha, pagina = 1, 
   doc.text("EMITIDA EL", derecha, 45, { align: "right" });
 
   doc.setCharSpace(0.1);
-  doc.setFont("Playfair", "normal");
+  doc.setFont("Montserrat", "bold");
   doc.setFontSize(14);
   doc.setTextColor(...TINTA);
   doc.text(alumnoNombre, margen, 52);
 
-  doc.setFont("helvetica", "normal");
+  doc.setFont("Montserrat", "normal");
   doc.setFontSize(9.5);
   doc.text(fecha, derecha, 52, { align: "right" });
   doc.setCharSpace(0);
@@ -332,7 +332,7 @@ function dibujarBoleta(doc, { alumnoNombre, filas, promedio, fecha, pagina = 1, 
     body: cuerpo,
     theme: "plain",
     styles: {
-      font: "helvetica",
+      font: "Montserrat",
       fontSize: 9.5,
       cellPadding: 3,
       textColor: TINTA,
@@ -348,7 +348,7 @@ function dibujarBoleta(doc, { alumnoNombre, filas, promedio, fecha, pagina = 1, 
     },
     columnStyles: {
       0: { halign: "left" },
-      1: { halign: "right", cellWidth: 46, font: "Playfair", fontStyle: "bold", fontSize: 11 },
+      1: { halign: "right", cellWidth: 46, font: "Montserrat", fontStyle: "bold", fontSize: 11 },
     },
     didParseCell: (data) => {
       if (data.section === "head" && data.column.index === 1) data.cell.styles.halign = "right";
@@ -381,26 +381,26 @@ function dibujarBoleta(doc, { alumnoNombre, filas, promedio, fecha, pagina = 1, 
   doc.setFillColor(...CARMESI);
   doc.rect(panelX, y, 64, 0.8, "F");
 
-  doc.setFont("helvetica", "bold");
+  doc.setFont("Montserrat", "bold");
   doc.setCharSpace(1.2);
   doc.setFontSize(6.6);
   doc.setTextColor(...GRIS);
   doc.text("PROMEDIO GENERAL", panelX + 32, y + 7, { align: "center" });
 
   doc.setCharSpace(0);
-  doc.setFont("Playfair", "bold");
+  doc.setFont("Montserrat", "bold");
   doc.setFontSize(24);
   doc.setTextColor(...TINTA);
   doc.text(promedio != null ? promedio.toFixed(1) : "—", panelX + 32, y + 19, { align: "center" });
 
-  doc.setFont("helvetica", "normal");
+  doc.setFont("Montserrat", "normal");
   doc.setFontSize(8);
   doc.setTextColor(...GRIS);
   doc.text("Escala 0 – 100", margen, y + 10);
   doc.text(`Mínima aprobatoria: ${NOTA_MINIMA}`, margen, y + 14.5);
 
   if (filas.length > 0 && filas.some((f) => f.calificacion == null)) {
-    doc.setFont("helvetica", "italic");
+    doc.setFont("Montserrat", "normal");
     doc.setFontSize(7.5);
     doc.setTextColor(...GRIS);
     doc.text("— sin calificación registrada", margen, y + 19);
@@ -413,14 +413,14 @@ function dibujarBoleta(doc, { alumnoNombre, filas, promedio, fecha, pagina = 1, 
     firmaY - 40
   );
 
-  doc.setFont("helvetica", "bold");
+  doc.setFont("Montserrat", "bold");
   doc.setCharSpace(1.3);
   doc.setFontSize(6.8);
   doc.setTextColor(...GRIS);
   doc.text("PLANTA DOCENTE", margen, docentesY);
 
   doc.setCharSpace(0.1);
-  doc.setFont("Playfair", "normal");
+  doc.setFont("Montserrat", "normal");
   doc.setFontSize(10.5);
   doc.setTextColor(...TINTA);
   DOCENTES_BOLETA.forEach((nombre, i) => {
@@ -432,16 +432,16 @@ function dibujarBoleta(doc, { alumnoNombre, filas, promedio, fecha, pagina = 1, 
   doc.line(margen + 6, firmaY, margen + 66, firmaY);
   doc.line(derecha - 66, firmaY, derecha - 6, firmaY);
 
-  doc.setFont("helvetica", "normal");
+  doc.setFont("Montserrat", "normal");
   doc.setFontSize(8);
   doc.setTextColor(...GRIS);
   doc.text("Docente", margen + 36, firmaY + 5.5, { align: "center" });
 
-  doc.setFont("Playfair", "normal");
+  doc.setFont("Montserrat", "bold");
   doc.setFontSize(9.5);
   doc.setTextColor(...TINTA);
   doc.text(DIRECTORA, derecha - 36, firmaY + 5, { align: "center" });
-  doc.setFont("helvetica", "normal");
+  doc.setFont("Montserrat", "normal");
   doc.setFontSize(8);
   doc.setTextColor(...GRIS);
   doc.text("Dirección", derecha - 36, firmaY + 10, { align: "center" });
@@ -450,7 +450,7 @@ function dibujarBoleta(doc, { alumnoNombre, filas, promedio, fecha, pagina = 1, 
   doc.setDrawColor(...FILETE);
   doc.setLineWidth(0.3);
   doc.line(margen, pieY, derecha, pieY);
-  doc.setFont("helvetica", "normal");
+  doc.setFont("Montserrat", "normal");
   doc.setFontSize(7.5);
   doc.setTextColor(...GRIS);
   doc.setCharSpace(0.4);
